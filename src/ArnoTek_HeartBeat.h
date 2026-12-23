@@ -317,10 +317,13 @@ class ArnoTek_HeartBeat
     //-------------------------------------------------------------------------------------
     // Parameters:
     //               delay - number of miliseconds between toggling of the output signal
+    //                       Note: The saved beginning duration timer value is reset to
+    //                             the current value of millis().
     //*************************************************************************************
 
     void Delay(long unsigned delay)
     {
+      myExpirationTime = millis();      // Reset beginning duration timer value
       myDelay = delay;
     }
 
